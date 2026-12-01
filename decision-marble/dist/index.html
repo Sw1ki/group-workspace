@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10121c">
+  <meta name="description" content="选择困难？让弹珠替你决定。输入选项，发射彩色弹珠，最先抵达终点的选项获胜。免费、离线可用的网页小玩具。">
+  <title>选择困难弹珠机 · Lucky Drop</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <script defer src="./src/physics.js"></script>
+  <script defer src="./src/renderer.js"></script>
+  <script defer src="./src/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Lucky Drop 首页">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#d5fb68"/><circle cx="18" cy="11" r="5" fill="#151820"/><circle cx="11" cy="23" r="3" fill="#151820"/><circle cx="25" cy="23" r="3" fill="#151820"/><path d="M18 21v8" stroke="#151820" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>lucky<span class="brand-light">drop</span><small>选择困难弹珠机</small></span>
+    </a>
+    <div class="topbar-right"><span class="header-caption">LIFE IS FULL OF LITTLE CHOICES.</span><button class="icon-button sound-button" id="sound-toggle" aria-pressed="false" title="开启碰撞音效"><span id="sound-symbol" aria-hidden="true">♪</span><span id="sound-label">音效关</span></button><button class="icon-button" id="share-button" title="复制包含当前选项的链接"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 12 4-4M7 14l-1 1a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m0 8a3.5 3.5 0 0 0 5 0l4-4a3.5 3.5 0 0 0-5-5l-1 1" transform="translate(0 1) scale(.9)"/></svg><span>分享选项</span></button></div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor" aria-labelledby="editor-title">
+      <div class="intro"><div class="eyebrow"><span class="tiny-star">✳</span> A LITTLE HELP FROM GRAVITY</div><h1 id="editor-title">把纠结，<br>交给<span>弹珠。</span></h1><p>选不出来的时候，就让它滚一会儿。</p></div>
+      <div class="question-section"><label class="field-label" for="question">这次纠结什么？</label><input id="question" class="question-input" maxlength="40" value="今天，吃点什么？" autocomplete="off"></div>
+      <div class="presets" aria-label="常用选项模板"><button type="button" class="preset active" data-preset="food">吃点什么</button><button type="button" class="preset" data-preset="evening">今晚干嘛</button><button type="button" class="preset" data-preset="weekend">周末去哪</button></div>
+      <div class="options-heading"><span class="field-label">把选项放进来</span><span class="counter"><span id="option-count">6</span> / 12</span></div>
+      <div id="option-list" class="option-list" aria-label="候选选项"></div>
+      <button class="add-option" id="add-option" type="button"><span aria-hidden="true">＋</span> 添加一个选项</button>
+      <p id="validation" class="validation" role="alert"></p>
+      <div class="launch-settings"><label class="speed-setting" for="speed">比赛速度 <select id="speed"><option value="1">慢慢期待 · 1×</option><option value="2">快点决定 · 2×</option></select></label><span class="settings-note">先到终点者胜</span></div>
+      <button id="launch" class="launch-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v4h14v-4"/></svg><span id="launch-label">发射弹珠</span><kbd>SPACE</kbd></button>
+      <button id="stop" class="stop-button" type="button" hidden>停止本局</button>
+      <p class="footnote">每个选项一颗弹珠，重力替你拿个主意。<br>适合小纠结，认真决定还是听自己的。</p>
+    </section>
+
+    <section class="arena-column" aria-label="弹珠竞技场">
+      <div class="arena">
+        <div class="arena-toolbar"><div class="arena-title"><span class="status-light" id="status-light"></span><span id="arena-status">弹珠已就位</span></div><span class="arena-tag" id="race-tag">READY TO ROLL</span></div>
+        <div class="canvas-wrap" id="canvas-wrap"><canvas id="board" aria-label="彩色弹珠碰撞钉板，最先到达下方终点线的选项获胜。结果也会以文字公布。"></canvas>
+          <div class="board-hint" id="board-hint"><span class="hint-star">✦</span> 今天的答案，藏在下一次碰撞里。</div>
+          <div class="result-card" id="result-card" hidden role="region" aria-labelledby="result-heading"><button id="close-result" class="close-result" aria-label="收起结果">×</button><div class="result-eyebrow">THE MARBLES HAVE SPOKEN</div><div class="result-kicker" id="result-heading">就决定是你了！</div><div id="result-name" class="result-name"></div><p id="result-detail"></p><div class="result-actions"><button class="result-primary" id="again">再滚一次</button><button class="result-secondary" id="exclude">排除它再抽</button></div><button class="copy-result" id="copy-result">复制这个决定</button></div>
+        </div>
+        <div class="arena-footer"><span class="board-legend"><i></i>真实碰撞 · 随机开局</span><span id="elapsed">等待一个小决定</span></div>
+      </div>
+      <section class="history" aria-labelledby="history-title"><div class="history-heading"><h2 id="history-title">最近的小决定 <span>RECENT PICKS</span></h2><button id="clear-history" class="text-button" hidden>清空</button></div><div id="history-list" class="history-list"><p class="history-empty">还没有决定。第一颗弹珠，等你来发射。</p></div></section>
+      <footer class="page-footer"><span>LESS OVERTHINKING. MORE ROLLING.</span><span>Made for the beautifully indecisive <span class="footer-star">✳</span></span></footer>
+    </section>
+  </main>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
