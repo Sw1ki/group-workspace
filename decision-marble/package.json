@@ -1,0 +1,14 @@
+{
+  "name": "decision-marble",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lucky Drop — a tiny physics-based decision arcade. Zero dependencies, offline ready.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "test": "node --test tests/physics.test.cjs",
+    "build": "node scripts/build.mjs"
+  }
+}

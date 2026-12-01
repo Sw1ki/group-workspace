@@ -1,0 +1,11 @@
+import {mkdirSync, cpSync, writeFileSync, readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import vm from 'node:vm';
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)));
+for (const file of ['physics.js', 'renderer.js', 'app.js']) new vm.Script(readFileSync(path.join(root, 'src', file), 'utf8'), {filename: file});
+const out = path.join(root, 'dist');
+mkdirSync(out, {recursive: true});
+for (const name of ['index.html', 'src', 'assets']) cpSync(path.join(root, name), path.join(out, name), {recursive: true});
+writeFileSync(path.join(out, '.nojekyll'), '');
+console.log('Built dist/ — static, dependency-free, ready to host.');
